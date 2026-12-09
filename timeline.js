@@ -19,7 +19,9 @@
       .map((entry) => ({
         title: entry.title.trim(),
         description: entry.description.trim(),
-        date: entry.date
+        date: entry.date,
+        link: typeof entry.link === "string" && entry.link.trim() ? entry.link.trim() : "",
+        linkLabel: typeof entry.linkLabel === "string" && entry.linkLabel.trim() ? entry.linkLabel.trim() : "View Credential"
       }))
       .sort((a, b) => b.date.localeCompare(a.date));
   }
@@ -55,6 +57,16 @@
       item.innerHTML = `<div class="timeline-date">${formatDate(entry.date)}</div><h3></h3><p></p>`;
       item.querySelector("h3").textContent = entry.title;
       item.querySelector("p").textContent = entry.description;
+      if (entry.link) {
+        const linkWrap = document.createElement("p");
+        const anchor = document.createElement("a");
+        anchor.href = entry.link;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.textContent = entry.linkLabel;
+        linkWrap.append(anchor);
+        item.append(linkWrap);
+      }
       timeline.append(item);
     });
     container.append(timeline);
