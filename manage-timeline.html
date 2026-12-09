@@ -7,38 +7,91 @@
   <link rel="stylesheet" href="timeline.css" />
 </head>
 <body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Aninda <span>Sadman</span></a>
+      <div class="nav-links">
+        <a href="index.html">Portfolio</a>
+        <a href="index.html#cv">CV</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="manage-timeline.html" class="active">Manage</a>
+      </div>
+    </div>
+  </nav>
+
   <main class="container">
     <header class="hero">
-      <p class="eyebrow">Content management</p>
+      <p class="eyebrow">Content Management</p>
       <h1>Manage Timeline</h1>
-      <p>Add, edit, or remove timeline updates in this browser. When finished, download the JSON file and replace <code>data/timeline.json</code> in the repository before deploying.</p>
+      <p>Edits auto-save to your browser so you can preview them immediately on <code>timeline.html</code>. Export <code>data/timeline.json</code> or publish directly to GitHub when ready.</p>
       <div class="actions">
-        <a class="btn btn-secondary" href="timeline.html">View Timeline</a>
-        <a class="btn btn-secondary" href="index.html">Back to portfolio</a>
+        <a class="btn btn-primary" href="timeline.html">Preview Timeline</a>
+        <a class="btn btn-secondary" href="index.html">← Back to Portfolio</a>
       </div>
     </header>
 
     <section class="panel" aria-labelledby="form-heading">
-      <h2 id="form-heading">Add an update</h2>
+      <h2 id="form-heading">Add an Update</h2>
       <form id="timeline-form">
-        <label for="title">Title <input id="title" name="title" required maxlength="160" /></label>
-        <label for="description">Description <textarea id="description" name="description" required maxlength="2000"></textarea></label>
-        <label for="date">Date <input id="date" name="date" type="date" required /></label>
+        <div class="form-row">
+          <label for="title">Title
+            <input id="title" name="title" placeholder="e.g. Judge at AI Hackathon" required maxlength="160" />
+          </label>
+          <label for="date">Date
+            <input id="date" name="date" type="date" required />
+          </label>
+        </div>
+
+        <label for="description">Description
+          <textarea id="description" name="description" placeholder="Brief summary of the milestone or achievement…" required maxlength="2000"></textarea>
+        </label>
+
+        <div class="form-row">
+          <label for="link">Credential / Proof URL (Optional)
+            <input id="link" name="link" type="url" placeholder="https://..." />
+          </label>
+          <label for="linkLabel">Link Label (Optional)
+            <input id="linkLabel" name="linkLabel" placeholder="e.g. View Certificate" maxlength="80" />
+          </label>
+        </div>
+
         <div class="form-actions">
-          <button class="btn btn-primary" type="submit" id="save-button">Add update</button>
-          <button class="btn btn-secondary" type="button" id="cancel-button" hidden>Cancel edit</button>
+          <button class="btn btn-primary" type="submit" id="save-button">Add Update</button>
+          <button class="btn btn-secondary" type="button" id="cancel-button" hidden>Cancel Edit</button>
+          <button class="btn btn-secondary" type="button" id="copy-button">Copy JSON</button>
           <button class="btn btn-secondary" type="button" id="download-button">Download timeline.json</button>
+          <button class="btn btn-danger" type="button" id="reset-button">Reset to Published</button>
         </div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
+
+      <details class="publish-box">
+        <summary>Publish directly to GitHub (Optional)</summary>
+        <p style="margin-top: 0.6rem; font-size: 0.88rem;">
+          GitHub Pages is static, so to persist changes live without running Git locally, paste a fine-grained GitHub Personal Access Token (<code>Contents: Read &amp; Write</code> on <code>arc-tic-wolf/arc-tic-wolf.github.io</code>). The token is never saved to disk.
+        </p>
+        <div class="form-row" style="margin-top: 0.7rem;">
+          <label for="gh-token">GitHub Token
+            <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" />
+          </label>
+          <label for="gh-message">Commit Message
+            <input id="gh-message" type="text" value="Update timeline.json via portfolio manager" />
+          </label>
+        </div>
+        <div class="actions" style="margin-top: 0.8rem;">
+          <button class="btn btn-primary" type="button" id="publish-button">Commit &amp; Publish to GitHub</button>
+        </div>
+      </details>
     </section>
 
     <section class="panel" aria-labelledby="list-heading">
-      <h2 id="list-heading">Current updates</h2>
+      <h2 id="list-heading">Current Updates</h2>
       <div id="manager-list" aria-live="polite"><p>Loading timeline…</p></div>
     </section>
+
     <footer>© <span id="year"></span> Aninda Sadman</footer>
   </main>
+
   <script src="timeline.js"></script>
   <script>
     const state = { entries: [], editingIndex: null };
@@ -46,22 +99,25 @@
     const titleInput = document.getElementById("title");
     const descriptionInput = document.getElementById("description");
     const dateInput = document.getElementById("date");
+    const linkInput = document.getElementById("link");
+    const linkLabelInput = document.getElementById("linkLabel");
     const saveButton = document.getElementById("save-button");
     const cancelButton = document.getElementById("cancel-button");
     const status = document.getElementById("status");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    function setStatus(message) {
+    function setStatus(message, isError) {
       status.textContent = message;
+      status.classList.toggle("error", Boolean(isError));
     }
 
     function resetForm() {
       form.reset();
       state.editingIndex = null;
-      saveButton.textContent = "Add update";
+      saveButton.textContent = "Add Update";
       cancelButton.hidden = true;
-      document.getElementById("form-heading").textContent = "Add an update";
+      document.getElementById("form-heading").textContent = "Add an Update";
     }
 
     function refreshList() {
@@ -71,16 +127,19 @@
         titleInput.value = entry.title;
         descriptionInput.value = entry.description;
         dateInput.value = entry.date;
-        saveButton.textContent = "Save changes";
+        linkInput.value = entry.link || "";
+        linkLabelInput.value = entry.linkLabel || "";
+        saveButton.textContent = "Save Changes";
         cancelButton.hidden = false;
-        document.getElementById("form-heading").textContent = "Edit update";
+        document.getElementById("form-heading").textContent = "Edit Update";
         titleInput.focus();
       }, (index) => {
         if (!window.confirm("Delete this timeline update?")) return;
         state.entries.splice(index, 1);
+        timelineApp.saveDraft(state.entries);
         resetForm();
         refreshList();
-        setStatus("Update deleted. Download the JSON file to save this change.");
+        setStatus("Update deleted and saved to your local browser draft.");
       });
     }
 
@@ -92,38 +151,96 @@
         description: descriptionInput.value.trim(),
         date: dateInput.value
       };
+      if (linkInput.value.trim()) {
+        entry.link = linkInput.value.trim();
+        entry.linkLabel = linkLabelInput.value.trim() || "View Credential";
+      }
       if (!entry.title || !entry.description || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) {
-        setStatus("Please provide a title, description, and valid date.");
+        setStatus("Please provide a title, description and valid date.", true);
         return;
       }
       if (state.editingIndex === null) state.entries.push(entry);
       else state.entries[state.editingIndex] = entry;
       state.entries = timelineApp.cleanEntries(state.entries);
+      timelineApp.saveDraft(state.entries);
       resetForm();
       refreshList();
-      setStatus("Update saved in this browser. Download timeline.json to publish it.");
+      setStatus("Saved to local browser draft. Preview on Timeline or export/publish when ready.");
     });
 
-    cancelButton.addEventListener("click", () => { resetForm(); setStatus("Edit cancelled."); });
+    cancelButton.addEventListener("click", () => {
+      resetForm();
+      setStatus("Edit cancelled.");
+    });
+
+    document.getElementById("copy-button").addEventListener("click", async () => {
+      const json = `${JSON.stringify(state.entries, null, 2)}\n`;
+      try {
+        await navigator.clipboard.writeText(json);
+        setStatus("Copied timeline.json to clipboard.");
+      } catch (_) {
+        setStatus("Clipboard copy blocked by browser — use Download timeline.json instead.", true);
+      }
+    });
 
     document.getElementById("download-button").addEventListener("click", () => {
       const blob = new Blob([`${JSON.stringify(state.entries, null, 2)}\n`], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "timeline.json";
-      link.click();
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "timeline.json";
+      a.click();
       URL.revokeObjectURL(url);
-      setStatus("timeline.json downloaded. Replace data/timeline.json with it and commit the change.");
+      setStatus("Downloaded timeline.json. Replace data/timeline.json in your repo to publish.");
     });
 
-    timelineApp.loadEntries().then((entries) => {
+    document.getElementById("reset-button").addEventListener("click", async () => {
+      if (!window.confirm("Discard local browser draft and reload published timeline.json?")) return;
+      timelineApp.clearDraft();
+      state.entries = await timelineApp.loadPublishedEntries();
+      resetForm();
+      refreshList();
+      setStatus("Reset to published data/timeline.json.");
+    });
+
+    document.getElementById("publish-button").addEventListener("click", async () => {
+      const token = document.getElementById("gh-token").value.trim();
+      const message = document.getElementById("gh-message").value.trim() || "Update timeline.json";
+      if (!token) {
+        setStatus("Please enter a GitHub Personal Access Token first.", true);
+        return;
+      }
+      setStatus("Publishing to GitHub…");
+      const apiUrl = "https://api.github.com/repos/arc-tic-wolf/arc-tic-wolf.github.io/contents/data/timeline.json";
+      try {
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!getRes.ok) throw new Error(`GitHub read failed (${getRes.status}). Check token permissions.`);
+        const meta = await getRes.json();
+        const jsonText = `${JSON.stringify(state.entries, null, 2)}\n`;
+        const b64 = btoa(unescape(encodeURIComponent(jsonText)));
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message, content: b64, sha: meta.sha, branch: "master" })
+        });
+        if (!putRes.ok) throw new Error(`GitHub commit failed (${putRes.status}).`);
+        timelineApp.clearDraft();
+        setStatus("Published to GitHub master! GitHub Pages will update shortly.");
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+
+    timelineApp.loadEntries().then(({ entries, isDraft }) => {
       state.entries = entries;
       refreshList();
-    }).catch((error) => {
-      state.entries = [];
-      refreshList();
-      setStatus(`${error.message} Starting with an empty list.`);
+      if (isDraft) setStatus("Loaded your saved browser draft.");
     });
   </script>
 </body>
