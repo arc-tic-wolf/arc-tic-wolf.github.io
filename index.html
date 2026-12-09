@@ -3,198 +3,598 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aninda Sadman | Portfolio</title>
+  <title>Aninda Sadman | Backend &amp; AI Engineer</title>
   <style>
     :root {
-      --bg: #f4efe8;
-      --panel: #fffaf3;
-      --text: #241f1a;
-      --muted: #665a4d;
-      --accent: #8b5e34;
-      --accent-strong: #5f3b20;
-      --border: #e4d7c8;
-      --shadow: 0 10px 25px rgba(74, 52, 33, 0.10);
+      --bg: #292D3E;
+      --surface: #1E2130;
+      --card: #32374D;
+      --card-hover: #383E57;
+      --border: #444A66;
+      --text: #EEFFFF;
+      --secondary: #A6ACCD;
+      --muted: #676E95;
+      --blue: #82AAFF;
+      --purple: #C792EA;
+      --cyan: #89DDFF;
+      --green: #C3E88D;
+      --yellow: #FFCB6B;
+      --shadow: 0 16px 40px rgba(10, 12, 22, 0.38);
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #fbf7f0 0%, var(--bg) 100%);
+      background:
+        radial-gradient(960px 460px at 12% -4%, rgba(130, 170, 255, 0.14), transparent 60%),
+        radial-gradient(820px 420px at 88% 4%, rgba(199, 146, 234, 0.12), transparent 60%),
+        var(--bg);
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
     }
+
+    /* Strictly no underlined links anywhere; smooth hover feedback instead */
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+    a:hover {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(30, 33, 48, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+    .brand span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--cyan); }
 
     .container {
       width: min(1100px, 92vw);
       margin: 0 auto;
-      padding: 2rem 0 3rem;
+      padding: 1.8rem 0 3.2rem;
     }
 
     .hero, section {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       box-shadow: var(--shadow);
     }
 
-    .hero { padding: 2.3rem; margin-bottom: 1rem; }
-    section { padding: 1.35rem; margin-top: 1rem; }
+    .hero {
+      padding: 2.4rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
 
-    h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.7rem; }
-    h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
-    h2 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
-    h3 { font-size: 1.1rem; margin-bottom: 0.15rem; }
-    h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--muted); font-weight: 600; }
+    section {
+      padding: 1.6rem;
+      margin-top: 1.2rem;
+    }
 
-    .role {
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-size: 0.82rem;
+    h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.65rem; color: var(--text); }
+    h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+    h3 { font-size: 1.08rem; margin-bottom: 0.2rem; }
+    h4 { font-size: 0.92rem; margin-bottom: 0.45rem; color: var(--secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    p, li { color: var(--secondary); }
+    p { margin: 0 0 0.75rem; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 1.15rem; }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(199, 146, 234, 0.13);
+      border: 1px solid rgba(199, 146, 234, 0.35);
+      color: var(--purple);
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .role-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
     }
 
     .lead {
-      color: var(--muted);
-      max-width: 75ch;
-      margin-bottom: 1.2rem;
-      font-size: 1.04rem;
+      color: var(--secondary);
+      max-width: 78ch;
+      margin-bottom: 1.35rem;
+      font-size: 1.02rem;
     }
 
-    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.75rem;
+      margin: 1.3rem 0 1.45rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.78rem 0.95rem;
+      transition: border-color 0.16s ease, transform 0.14s ease;
+    }
+    .stat-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .stat-val.blue { color: var(--blue); }
+    .stat-val.purple { color: var(--purple); }
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.green { color: var(--green); }
+    .stat-val.yellow { color: var(--yellow); }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      font-weight: 600;
+    }
+
+    .actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
     .btn {
-      display: inline-block;
-      padding: 0.72rem 1rem;
-      border-radius: 999px;
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 10px;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
-    .btn-primary { background: var(--accent-strong); color: #fff; }
-    .btn-secondary { background: transparent; color: var(--accent-strong); border-color: var(--border); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: #151824; }
+    .btn-primary:hover { background: var(--cyan); color: #151824; }
+    .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--cyan); }
 
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-
-    p, li { color: var(--muted); }
-    ul { margin: 0; padding-left: 1.1rem; }
-    .meta { color: var(--text); font-weight: 700; margin-bottom: 0.25rem; }
-    .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-    a { color: var(--accent); }
-
-    .two-col { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-
-    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
-    .tag-list li {
-      color: var(--text);
-      background: #f5ece2;
-      border: 1px solid #ead7c2;
-      padding: 0.45rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.93rem;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
     }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
 
     /* Tab navigation */
     .tab-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 1.2rem 0;
-    }
-    .tab-btn {
-      background: var(--panel);
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+      padding: 0.45rem;
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--accent-strong);
-      padding: 0.6rem 1.1rem;
-      border-radius: 999px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--secondary);
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.87rem;
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .tab-btn:hover { transform: translateY(-1px); }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(130, 170, 255, 0.10);
+    }
     .tab-btn[aria-selected="true"] {
-      background: var(--accent-strong);
-      color: #fff;
-      border-color: var(--accent-strong);
+      background: var(--blue);
+      color: #151824;
+      border-color: var(--blue);
     }
 
-    .tab-panel { display: none; }
+    .tab-panel { display: none; animation: fadeIn 0.18s ease; }
     .tab-panel.active { display: block; }
 
-    .entry { margin-bottom: 1.3rem; }
-    .entry:last-child { margin-bottom: 0; }
-    .entry-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.3rem; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .entry-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.95rem;
+    }
+    .entry-card.purple { border-left-color: var(--purple); }
+    .entry-card.cyan { border-left-color: var(--cyan); }
+    .entry-card.green { border-left-color: var(--green); }
+    .entry-card:last-child { margin-bottom: 0; }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
     .entry-date {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--yellow);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       white-space: nowrap;
     }
-    .entry-sub { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.4rem; }
 
-    .skill-group { margin-bottom: 1rem; }
-    .skill-group:last-child { margin-bottom: 0; }
+    .entry-sub {
+      color: var(--cyan);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
 
-    .cert-list, .achievement-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-    .cert-list li, .achievement-list li {
-      padding: 0.55rem 0.8rem;
-      background: #f5ece2;
-      border: 1px solid #ead7c2;
-      border-radius: 10px;
+    .entry-card ul li {
+      margin-bottom: 0.32rem;
       font-size: 0.93rem;
+    }
+    .entry-card ul li:last-child { margin-bottom: 0; }
+
+    .rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.68rem;
+      border-radius: 8px;
+      background: rgba(195, 232, 141, 0.12);
+      border: 1px solid rgba(195, 232, 141, 0.40);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .rec-pill:hover {
+      background: rgba(195, 232, 141, 0.22);
       color: var(--text);
     }
 
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .meta-pill {
+      padding: 0.42rem 0.8rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--secondary);
+    }
+    .meta-pill strong { color: var(--text); }
+
+    .skill-group { margin-bottom: 1.1rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.48rem; padding: 0; list-style: none; }
+    .tag-list li {
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+    .tag-list.blue li { border-color: rgba(130, 170, 255, 0.45); color: var(--blue); }
+    .tag-list.purple li { border-color: rgba(199, 146, 234, 0.45); color: var(--purple); }
+    .tag-list.cyan li { border-color: rgba(137, 221, 255, 0.45); color: var(--cyan); }
+    .tag-list.green li { border-color: rgba(195, 232, 141, 0.45); color: var(--green); }
+    .tag-list.yellow li { border-color: rgba(255, 203, 107, 0.45); color: var(--yellow); }
+
+    .cert-grid {
+      display: grid;
+      gap: 0.65rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+    }
+    .cert-card:hover {
+      border-color: var(--blue);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+      color: var(--text);
+    }
+    .cert-title { font-weight: 700; font-size: 0.93rem; color: var(--text); }
+    .cert-card:hover .cert-title { color: var(--cyan); }
+    .cert-org { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .achievement-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .achievement-list li {
+      padding: 0.8rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.93rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .achievement-list li.highlight {
+      border-left: 3px solid var(--purple);
+    }
+    .ach-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(137, 221, 255, 0.12);
+      border: 1px solid rgba(137, 221, 255, 0.30);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .ach-tag:hover {
+      background: rgba(137, 221, 255, 0.22);
+      color: var(--text);
+    }
+
+    .two-col {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
     .ref-card {
-      padding: 0.9rem;
-      background: #f5ece2;
-      border: 1px solid #ead7c2;
+      padding: 0.95rem 1.05rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
       border-radius: 12px;
     }
-    .ref-card p { margin: 0; }
-    .ref-card .ref-title { color: var(--muted); font-size: 0.9rem; }
+    .ref-card .meta { color: var(--text); font-weight: 700; margin-bottom: 0.2rem; }
+    .ref-card .ref-title { color: var(--secondary); font-size: 0.88rem; margin: 0; }
 
-    footer { text-align: center; color: var(--muted); margin-top: 1.5rem; font-size: 0.95rem; }
+    /* Embedded Timeline Preview */
+    .timeline {
+      position: relative;
+      margin-top: 1rem;
+      padding-left: 1.65rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.38rem;
+      top: 0.45rem;
+      bottom: 0.45rem;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue), var(--purple));
+      opacity: 0.65;
+    }
+    .timeline-entry {
+      position: relative;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .timeline-entry:last-child { margin-bottom: 0; }
+    .timeline-entry::before {
+      content: "";
+      position: absolute;
+      left: -1.58rem;
+      top: 1.15rem;
+      width: 0.68rem;
+      height: 0.68rem;
+      background: var(--cyan);
+      border: 3px solid var(--surface);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+    .timeline-date {
+      color: var(--yellow);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .timeline-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.5rem;
+      padding: 0.24rem 0.66rem;
+      border-radius: 999px;
+      background: rgba(130, 170, 255, 0.12);
+      border: 1px solid rgba(130, 170, 255, 0.30);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .timeline-link:hover {
+      background: rgba(137, 221, 255, 0.22);
+      color: var(--text);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 0.8rem;
+    }
+    .contact-card {
+      padding: 0.85rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .contact-card:hover { border-color: var(--blue); }
+    .contact-lbl { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .contact-val { font-size: 0.93rem; font-weight: 600; color: var(--text); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 2rem;
+      font-size: 0.88rem;
+    }
 
     @media (max-width: 640px) {
       .hero { padding: 1.5rem; }
-      section { padding: 1.1rem; }
+      section { padding: 1.15rem; }
+      .nav-links { gap: 0.8rem; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Aninda <span>Sadman</span></a>
+      <div class="nav-links">
+        <a href="#cv">CV</a>
+        <a href="#recent-timeline">Timeline</a>
+        <a href="#contact">Contact</a>
+        <a href="timeline.html">Full Timeline ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
     <header class="hero">
-      <p class="role">Software Development Engineer II • Backend &amp; AI Engineering</p>
+      <div class="role-badge"><span class="role-dot"></span> Software Development Engineer II · Backend &amp; AI Engineering</div>
       <h1>Aninda Sadman</h1>
       <p class="lead">
         Backend software engineer with 5 years of software-engineering experience designing scalable backend systems,
         microservices, APIs and cloud-based solutions at Eagle 3D Streaming. Skilled in Java, Python,
         JavaScript, Node.js, Spring Boot, Docker and SQL, with a strong focus on AI engineering,
         LLM application development, Agentic AI and Model Context Protocol (MCP). Computer Science graduate from BRAC University
-        with published research in deep learning-based Bangla handwritten character recognition.
+        with published IEEE research in deep learning-based Bangla handwritten character recognition.
       </p>
+
+      <div class="stats-grid" aria-label="Career highlights">
+        <div class="stat-card">
+          <div class="stat-val blue">5 Years</div>
+          <div class="stat-lbl">Software Engineering</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val purple">SDE II</div>
+          <div class="stat-lbl">Eagle 3D Streaming (Remote)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val cyan">IEEE ICCIT</div>
+          <div class="stat-lbl">Published Deep Learning Author</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val green">15+</div>
+          <div class="stat-lbl">Verified AI &amp; Dev Credentials</div>
+        </div>
+        <a class="stat-card" href="https://drive.google.com/file/d/11dXWJ0V47vpuCToHLK7dQOUAV7mW53gJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <div class="stat-val yellow">IELTS 7.5</div>
+          <div class="stat-lbl">CEFR Level C1 ↗</div>
+        </a>
+      </div>
+
       <div class="actions">
         <a class="btn btn-primary" href="mailto:sadman.aninda@gmail.com">Email Me</a>
-        <a class="btn btn-secondary" href="https://github.com/arc-tic-wolf" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/arc-tic-wolf" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/arc-tic-wolf" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/arc-tic-wolf" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a class="btn btn-secondary" href="timeline.html">Timeline</a>
         <a class="btn btn-secondary" href="manage-timeline.html">Manage Timeline</a>
       </div>
     </header>
 
     <section id="cv" aria-label="Curriculum Vitae">
-      <h2>Curriculum Vitae</h2>
-      <p>Click a section below to view the details.</p>
+      <div class="section-head">
+        <h2>Curriculum Vitae</h2>
+        <span class="section-sub">Select a section or use arrow keys to navigate</span>
+      </div>
 
       <div class="tab-nav" role="tablist" aria-label="CV sections">
         <button class="tab-btn" role="tab" data-tab="about" aria-selected="true">About</button>
@@ -218,19 +618,19 @@
         </p>
         <p>
           My research interests include Deep Learning, large language models, Agentic AI, Model Context Protocol (MCP) and intelligent
-          computing. With a strong foundation in algorithmic problem-solving and research experience in
+          computing. With a strong foundation in algorithmic problem-solving and published research in
           deep learning-based Bangla handwritten character recognition, I aim to contribute to impactful
           research and develop innovative technologies that bridge theory and practical applications.
         </p>
-        <ul class="contact-list">
-          <li>Location: Baridhara DOHS, Dhaka 1206, Bangladesh</li>
-          <li>Languages: English (<a href="https://drive.google.com/file/d/11dXWJ0V47vpuCToHLK7dQOUAV7mW53gJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">IELTS: 7.5</a>), Bangla (Native)</li>
-        </ul>
+        <div class="meta-pills">
+          <div class="meta-pill"><strong>Location:</strong> Baridhara DOHS, Dhaka 1206, Bangladesh</div>
+          <div class="meta-pill"><strong>Languages:</strong> English (<a href="https://drive.google.com/file/d/11dXWJ0V47vpuCToHLK7dQOUAV7mW53gJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">IELTS 7.5 ↗</a>), Bangla (Native)</div>
+        </div>
       </div>
 
       <!-- Experience -->
       <div class="tab-panel" id="panel-experience" role="tabpanel">
-        <div class="entry">
+        <div class="entry-card purple">
           <div class="entry-header">
             <h3>Software Development Engineer II</h3>
             <span class="entry-date">Jan 2024 &ndash; Present</span>
@@ -250,7 +650,7 @@
           </ul>
         </div>
 
-        <div class="entry">
+        <div class="entry-card blue">
           <div class="entry-header">
             <h3>Software Development Engineer I</h3>
             <span class="entry-date">Feb 2022 &ndash; Dec 2023</span>
@@ -259,14 +659,14 @@
           <ul>
             <li>Developed scalable backend services using microservice architecture with secure authentication and authorisation systems.</li>
             <li>Built dynamic API servers supporting efficient data processing with database abstraction layers.</li>
-            <li>Implemented security solutions including OTP verification, encryption, and secure service-to-service communication.</li>
-            <li>Developed application features including notification systems, team management, and server-side rendered interfaces.</li>
+            <li>Implemented security solutions including OTP verification, encryption and secure service-to-service communication.</li>
+            <li>Developed application features including notification systems, team management and server-side rendered interfaces.</li>
             <li>Created database migration workflows and scheduling systems for reliable data management and monitoring.</li>
             <li>Built an automated reporting module posting product usage statistics and client action summaries to Telegram groups to proactively monitor engagement and tackle customer churn.</li>
           </ul>
         </div>
 
-        <div class="entry">
+        <div class="entry-card cyan">
           <div class="entry-header">
             <h3>Junior Software Engineer</h3>
             <span class="entry-date">Jun 2022 &ndash; Sep 2023</span>
@@ -279,7 +679,7 @@
           </ul>
         </div>
 
-        <div class="entry">
+        <div class="entry-card blue">
           <div class="entry-header">
             <h3>Backend Engineering Intern</h3>
             <span class="entry-date">Sep 2021 &ndash; Jan 2022</span>
@@ -291,7 +691,7 @@
           </ul>
         </div>
 
-        <div class="entry">
+        <div class="entry-card green">
           <div class="entry-header">
             <h3>Research Assistant</h3>
             <span class="entry-date">Jul 2021</span>
@@ -300,28 +700,32 @@
           <ul>
             <li>Conducted field research under Dr. Iftekhar Bin Naser studying public knowledge, attitudes and behaviour surrounding COVID-19 vaccines in Bangladesh (15&ndash;27 Jul 2021).</li>
             <li>Collected primary qualitative and survey data via phone calls and in-person interviews across diverse urban and rural backgrounds while maintaining strict record-keeping and participant confidentiality.</li>
-            <li>Received an official <a href="https://drive.google.com/file/d/1dOUAxbaccCt5pibD1OlTRhwygj_yQ0cp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recommendation Letter</a> recognizing dedicated research contributions and reliability.</li>
+            <li>
+              <a class="rec-pill" href="https://drive.google.com/file/d/1dOUAxbaccCt5pibD1OlTRhwygj_yQ0cp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Official Recommendation Letter &mdash; Dr. Iftekhar Bin Naser ↗</a>
+              Endorsed for exceptional record-keeping, confidentiality and research reliability.
+            </li>
           </ul>
         </div>
       </div>
 
       <!-- Education -->
       <div class="tab-panel" id="panel-education" role="tabpanel">
-        <div class="entry">
+        <div class="entry-card blue">
           <div class="entry-header">
             <h3>Bachelor of Science in Computer Science</h3>
             <span class="entry-date">Jan 2018 &ndash; May 2022</span>
           </div>
-          <p class="entry-sub">BRAC University, Dhaka &middot; CGPA: 3.60</p>
+          <p class="entry-sub">BRAC University, Dhaka &middot; CGPA: 3.60 / 4.00 &middot; 100% Tuition Fee Scholarship</p>
+          <p>Undergraduate Thesis: <em>KDANet: Handwritten Character Recognition for Bangla Language using Deep Learning</em></p>
         </div>
-        <div class="entry">
+        <div class="entry-card purple">
           <div class="entry-header">
             <h3>Higher Secondary Certificate (Science)</h3>
             <span class="entry-date">Jan 2013 &ndash; May 2017</span>
           </div>
           <p class="entry-sub">Rajuk Uttara Model College, Uttara &middot; HSC GPA: 5.00, SSC GPA: 5.00</p>
         </div>
-        <div class="entry">
+        <div class="entry-card cyan">
           <div class="entry-header">
             <h3>Secondary Education</h3>
             <span class="entry-date">Jan 2008 &ndash; Dec 2012</span>
@@ -333,81 +737,144 @@
       <!-- Skills -->
       <div class="tab-panel" id="panel-skills" role="tabpanel">
         <div class="skill-group">
+          <h4>AI Engineering &amp; LLMs</h4>
+          <ul class="tag-list purple">
+            <li>Agentic AI</li><li>Model Context Protocol (MCP)</li><li>RAG</li><li>ChromaDB</li>
+            <li>LLM Application Development</li><li>AI Coding Agents</li><li>Claude Code</li>
+            <li>Agent Skills</li><li>Deep Learning</li><li>TensorFlow</li>
+          </ul>
+        </div>
+        <div class="skill-group">
           <h4>Programming Languages</h4>
-          <ul class="tag-list">
-            <li>Java</li><li>JavaScript</li><li>Python</li><li>Bash</li>
+          <ul class="tag-list blue">
+            <li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Bash</li><li>SQL</li>
           </ul>
         </div>
         <div class="skill-group">
           <h4>Backend Development</h4>
-          <ul class="tag-list">
-            <li>Node.js</li><li>Spring Boot</li><li>REST APIs</li><li>Microservices Architecture</li>
+          <ul class="tag-list cyan">
+            <li>Node.js</li><li>Spring Boot</li><li>FastAPI</li><li>REST APIs</li><li>Microservices Architecture</li>
             <li>Authentication &amp; Authorisation</li><li>API Gateway Design</li>
           </ul>
         </div>
         <div class="skill-group">
           <h4>Databases &amp; Storage</h4>
-          <ul class="tag-list">
-            <li>SQL</li><li>Redis</li><li>Database Architecture</li><li>Query Optimisation</li><li>Data Migration</li>
+          <ul class="tag-list green">
+            <li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>Database Architecture (ERD)</li><li>Query Optimisation</li><li>Data Migration</li>
           </ul>
         </div>
         <div class="skill-group">
           <h4>DevOps &amp; Infrastructure</h4>
-          <ul class="tag-list">
-            <li>Docker</li><li>Linux</li><li>Git</li><li>CI/CD Pipeline Development</li>
-            <li>Cloud Infrastructure</li><li>Automation Workflow</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h4>AI Engineering</h4>
-          <ul class="tag-list">
-            <li>LLM Application Development</li><li>Agentic AI</li><li>AI Coding Agents</li>
-            <li>Claude Code</li><li>Agent Skills</li><li>Model Context Protocol (MCP)</li>
-            <li>Deep Learning Fundamentals</li>
+          <ul class="tag-list yellow">
+            <li>Docker</li><li>Linux</li><li>Git</li><li>CI/CD Pipeline Automation</li>
+            <li>SSH Automation</li><li>Cloud &amp; Multi-GPU Infrastructure</li><li>Raspberry Pi</li>
           </ul>
         </div>
       </div>
 
       <!-- Certifications -->
       <div class="tab-panel" id="panel-certifications" role="tabpanel">
-        <ul class="cert-list">
-          <li><a href="https://coursera.org/share/052b0dd1237d392b196670c5a9735e2f" target="_blank" rel="noopener noreferrer">TensorFlow Developer Professional Certificate</a> &mdash; DeepLearning.AI</li>
-          <li><a href="https://www.youracclaim.com/badges/e4f9fdac-83e6-4b1e-94de-e40252d2fbf0?source=linked_in_profile" target="_blank" rel="noopener noreferrer">Google IT Automation with Python Professional Certificate</a> &mdash; Google</li>
-          <li><a href="https://www.youracclaim.com/badges/9e33f95f-0d67-4ad9-bf37-c5c45f2d5ace/public_url" target="_blank" rel="noopener noreferrer">Machine Learning with Python</a> &mdash; IBM</li>
-          <li><a href="https://www.youracclaim.com/badges/9d0295c5-cc56-4a1a-acd7-7d47773a0b2b" target="_blank" rel="noopener noreferrer">Data Analysis with Python</a> &mdash; IBM</li>
-          <li><a href="https://coursera.org/share/c3dd5c40c7c6811f59998b05c265ea84" target="_blank" rel="noopener noreferrer">Neural Networks and Deep Learning</a> &amp; Deep Learning Specialization &mdash; DeepLearning.AI</li>
-          <li><a href="https://www.hackerrank.com/certificates/2bcada366a88" target="_blank" rel="noopener noreferrer">Python Certification</a> &mdash; HackerRank</li>
-          <li><a href="https://www.hackerrank.com/certificates/a027f8de1526" target="_blank" rel="noopener noreferrer">JavaScript Certification</a> &mdash; HackerRank</li>
-          <li><a href="https://www.udemy.com/certificate/UC-f187ee9f-c5bf-4746-9b03-007c4b706dbd/" target="_blank" rel="noopener noreferrer">Python for Beginners</a> &mdash; Udemy</li>
-          <li><a href="https://drive.google.com/file/d/1i1JyIKdaDBuweYK-aK0Ufwrxkp66Qma8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">CVIS Hands-on Training Program on Virtual and Augmented Reality</a> &mdash; CVIS Lab, BRAC University &amp; Battery Low Interactive Ltd. (Spring 2019)</li>
-          <li><a href="https://drive.google.com/file/d/1EGT3-ZPj66H5vL7vNIZKjZeVhkiTV2KT/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Programming Language Activity (Certificate of Attendance)</a> &mdash; Residential Campus, BRAC University (Summer 2018)</li>
-          <li>Anthropic AI Credentials &mdash; <a href="https://academy.claude.com/verify/f7222ba73cde8bc43e66eba25ad7a9a1" target="_blank" rel="noopener noreferrer">Claude 101</a>, <a href="https://academy.claude.com/verify/e459cb74dbd3f81255bfbb4555820c60" target="_blank" rel="noopener noreferrer">Building with the Claude API</a>, <a href="https://academy.claude.com/verify/dffa753171d077d74ca6e167a87e82f3" target="_blank" rel="noopener noreferrer">Claude Code in Action</a>, <a href="https://academy.claude.com/verify/c3c421e710f55f65c25f48345d527d30" target="_blank" rel="noopener noreferrer">Introduction to Agent Skills</a> and <a href="https://academy.claude.com/verify/7ba2b6fb0bd69562a5a6e9dfe474ce02" target="_blank" rel="noopener noreferrer">Introduction to Model Context Protocol (MCP)</a></li>
-        </ul>
+        <div class="cert-grid">
+          <a class="cert-card" href="https://coursera.org/share/052b0dd1237d392b196670c5a9735e2f" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">TensorFlow Developer Professional Certificate ↗</span>
+            <span class="cert-org">DeepLearning.AI</span>
+          </a>
+          <a class="cert-card" href="https://www.youracclaim.com/badges/e4f9fdac-83e6-4b1e-94de-e40252d2fbf0?source=linked_in_profile" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Google IT Automation with Python Professional Certificate ↗</span>
+            <span class="cert-org">Google</span>
+          </a>
+          <a class="cert-card" href="https://www.youracclaim.com/badges/9e33f95f-0d67-4ad9-bf37-c5c45f2d5ace/public_url" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Machine Learning with Python ↗</span>
+            <span class="cert-org">IBM</span>
+          </a>
+          <a class="cert-card" href="https://www.youracclaim.com/badges/9d0295c5-cc56-4a1a-acd7-7d47773a0b2b" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Data Analysis with Python ↗</span>
+            <span class="cert-org">IBM</span>
+          </a>
+          <a class="cert-card" href="https://coursera.org/share/c3dd5c40c7c6811f59998b05c265ea84" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Neural Networks and Deep Learning ↗</span>
+            <span class="cert-org">DeepLearning.AI &middot; Deep Learning Specialization</span>
+          </a>
+          <a class="cert-card" href="https://academy.claude.com/verify/f7222ba73cde8bc43e66eba25ad7a9a1" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Claude 101 ↗</span>
+            <span class="cert-org">Anthropic &middot; Claude Academy</span>
+          </a>
+          <a class="cert-card" href="https://academy.claude.com/verify/e459cb74dbd3f81255bfbb4555820c60" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Building with the Claude API ↗</span>
+            <span class="cert-org">Anthropic &middot; Claude Academy</span>
+          </a>
+          <a class="cert-card" href="https://academy.claude.com/verify/dffa753171d077d74ca6e167a87e82f3" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Claude Code in Action ↗</span>
+            <span class="cert-org">Anthropic &middot; Claude Academy</span>
+          </a>
+          <a class="cert-card" href="https://academy.claude.com/verify/c3c421e710f55f65c25f48345d527d30" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Introduction to Agent Skills ↗</span>
+            <span class="cert-org">Anthropic &middot; Claude Academy</span>
+          </a>
+          <a class="cert-card" href="https://academy.claude.com/verify/7ba2b6fb0bd69562a5a6e9dfe474ce02" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Introduction to Model Context Protocol (MCP) ↗</span>
+            <span class="cert-org">Anthropic &middot; Claude Academy</span>
+          </a>
+          <a class="cert-card" href="https://www.hackerrank.com/certificates/2bcada366a88" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Python Certification ↗</span>
+            <span class="cert-org">HackerRank</span>
+          </a>
+          <a class="cert-card" href="https://www.hackerrank.com/certificates/a027f8de1526" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">JavaScript Certification ↗</span>
+            <span class="cert-org">HackerRank</span>
+          </a>
+          <a class="cert-card" href="https://www.udemy.com/certificate/UC-f187ee9f-c5bf-4746-9b03-007c4b706dbd/" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Python for Beginners ↗</span>
+            <span class="cert-org">Udemy</span>
+          </a>
+          <a class="cert-card" href="https://drive.google.com/file/d/1i1JyIKdaDBuweYK-aK0Ufwrxkp66Qma8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">CVIS Hands-on AR &amp; VR Training Program ↗</span>
+            <span class="cert-org">CVIS Lab, BRAC University &amp; Battery Low Interactive Ltd. (Spring 2019)</span>
+          </a>
+          <a class="cert-card" href="https://drive.google.com/file/d/1EGT3-ZPj66H5vL7vNIZKjZeVhkiTV2KT/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+            <span class="cert-title">Programming Language Activity ↗</span>
+            <span class="cert-org">Residential Campus, BRAC University (Summer 2018)</span>
+          </a>
+        </div>
       </div>
 
       <!-- Publication -->
       <div class="tab-panel" id="panel-publication" role="tabpanel">
-        <div class="entry">
-          <h3>KDANet: Handwritten Character Recognition for Bangla Language using Deep Learning</h3>
-          <p class="entry-sub">Kazi Kamruzzaman Rabbi, Akram Hossain, Pranto Dev, <strong>Aninda Sadman</strong>, Dewan Ziaul Karim and Annajiat Alim Rasel</p>
-          <p class="entry-sub">2022 25th International Conference on Computer and Information Technology (ICCIT), IEEE, pp. 651&ndash;656</p>
-          <p>Research focused on handwritten Bangla character recognition using deep learning techniques.</p>
-          <p><a href="https://doi.org/10.1109/ICCIT57492.2022.10054708" target="_blank" rel="noopener noreferrer">doi.org/10.1109/ICCIT57492.2022.10054708</a></p>
+        <div class="entry-card purple">
+          <div class="entry-header">
+            <h3>KDANet: Handwritten Character Recognition for Bangla Language using Deep Learning</h3>
+            <span class="entry-date">IEEE ICCIT 2022</span>
+          </div>
+          <p class="entry-sub">Kazi Kamruzzaman Rabbi, Akram Hossain, Pranto Dev, <strong style="color: var(--text);">Aninda Sadman</strong>, Dewan Ziaul Karim and Annajiat Alim Rasel</p>
+          <p>2022 25th International Conference on Computer and Information Technology (ICCIT), IEEE, Cox's Bazar, Bangladesh, pp. 651&ndash;656.</p>
+          <p>Developed a lightweight convolutional neural architecture for complex handwritten Bangla character classification, optimizing feature extraction pipelines and achieving high recognition accuracy across basic and compound character sets.</p>
+          <div class="actions" style="margin-top: 0.85rem;">
+            <a class="btn btn-secondary" href="https://doi.org/10.1109/ICCIT57492.2022.10054708" target="_blank" rel="noopener noreferrer">DOI: 10.1109/ICCIT57492.2022.10054708 ↗</a>
+          </div>
         </div>
       </div>
 
       <!-- Achievements -->
       <div class="tab-panel" id="panel-achievements" role="tabpanel">
         <ul class="achievement-list">
-          <li><strong>Invited Industry Judge</strong>, CSE471 Project Showcase 4.0, BUCC, BRAC University (Sep 2026)</li>
-          <li><strong>Invited Competition Judge</strong>, AI Hackathon &mdash; Sciblitz 2.0, IEEE CUET Student Branch (Jul 2026) &middot; <a href="https://drive.google.com/file/d/1ECBEl19oK4FmWsLYnLKb4RZwgqTHXpv8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Certificate</a></li>
-          <li><strong>Research Assistantship Recommendation</strong>, BU Biotech Grid, BRAC University (Jul 2021) &middot; <a href="https://drive.google.com/file/d/1dOUAxbaccCt5pibD1OlTRhwygj_yQ0cp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Letter</a></li>
-          <li>2nd Position, BRAC University Programming Contest (BUCC), 2018</li>
-          <li>8th Position, Inter University Programming Contest (UITS), 2019</li>
-          <li>5th Position, Hour of Code &ndash; ROBU Tech Carnival, 2019</li>
-          <li>Honourable Mention, IUT ICT Fest IUPC 2019</li>
-          <li>Honourable Mention, BUP Techsurgence 2019</li>
-          <li>Participant, ACM ICPC Regional Contest 2018&ndash;2019</li>
+          <li class="highlight">
+            <span><strong>Invited Industry Judge</strong> &mdash; CSE471 Project Showcase 4.0, BUCC, BRAC University (Sep 2026)</span>
+            <span class="ach-tag">Judging</span>
+          </li>
+          <li class="highlight">
+            <span><strong>Invited Competition Judge</strong> &mdash; AI Hackathon, Sciblitz 2.0, IEEE CUET Student Branch (Jul 2026)</span>
+            <a class="ach-tag" href="https://drive.google.com/file/d/1ECBEl19oK4FmWsLYnLKb4RZwgqTHXpv8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Certificate ↗</a>
+          </li>
+          <li class="highlight">
+            <span><strong>Official Research Recommendation</strong> &mdash; BU Biotech Grid, BRAC University (Jul 2021)</span>
+            <a class="ach-tag" href="https://drive.google.com/file/d/1dOUAxbaccCt5pibD1OlTRhwygj_yQ0cp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recommendation Letter ↗</a>
+          </li>
+          <li><span><strong>2nd Position</strong> &mdash; BRAC University Programming Contest (BUCC), 2018</span></li>
+          <li><span><strong>8th Position</strong> &mdash; Inter University Programming Contest (UITS), 2019</span></li>
+          <li><span><strong>5th Position</strong> &mdash; Hour of Code, ROBU Tech Carnival, University of Dhaka, 2019</span></li>
+          <li><span><strong>Honourable Mention</strong> &mdash; IUT ICT Fest IUPC, 2019</span></li>
+          <li><span><strong>Honourable Mention</strong> &mdash; BUP Techsurgence Programming Contest, 2019</span></li>
+          <li><span><strong>Regional Contestant</strong> &mdash; ACM-ICPC Asia Dhaka Regional Contest, 2018&ndash;2019</span></li>
         </ul>
       </div>
 
@@ -435,40 +902,78 @@
             <p class="ref-title">Software Development Team Lead &mdash; Tirzok Private Limited</p>
           </div>
         </div>
-        <p style="margin-top: 0.9rem; font-size: 0.88rem;">Contact details available on request.</p>
+        <p style="margin-top: 0.9rem; font-size: 0.86rem; color: var(--muted);">Contact details available on request.</p>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <ul class="contact-list">
-        <li>Email: <a href="mailto:sadman.aninda@gmail.com">sadman.aninda@gmail.com</a></li>
-        <li>GitHub: <a href="https://github.com/arc-tic-wolf" target="_blank" rel="noopener noreferrer">github.com/arc-tic-wolf</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/in/arc-tic-wolf" target="_blank" rel="noopener noreferrer">linkedin.com/in/arc-tic-wolf</a></li>
-        <li>Location: Baridhara DOHS, Dhaka 1206, Bangladesh</li>
-      </ul>
+    <section id="recent-timeline" aria-label="Recent Timeline">
+      <div class="section-head">
+        <h2>Recent Timeline</h2>
+        <a href="timeline.html" style="font-size: 0.9rem; font-weight: 700;">View Full Timeline &rarr;</a>
+      </div>
+      <div id="home-timeline" aria-live="polite"><p>Loading timeline…</p></div>
     </section>
 
-    <footer>© <span id="year"></span> Aninda Sadman</footer>
+    <section id="contact" aria-label="Contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:sadman.aninda@gmail.com">
+          <span class="contact-lbl">Email</span>
+          <span class="contact-val">sadman.aninda@gmail.com</span>
+        </a>
+        <a class="contact-card" href="https://github.com/arc-tic-wolf" target="_blank" rel="noopener noreferrer">
+          <span class="contact-lbl">GitHub</span>
+          <span class="contact-val">github.com/arc-tic-wolf ↗</span>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/arc-tic-wolf" target="_blank" rel="noopener noreferrer">
+          <span class="contact-lbl">LinkedIn</span>
+          <span class="contact-val">linkedin.com/in/arc-tic-wolf ↗</span>
+        </a>
+        <div class="contact-card">
+          <span class="contact-lbl">Location</span>
+          <span class="contact-val">Baridhara DOHS, Dhaka 1206, Bangladesh</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Aninda Sadman &middot; Crafted in Material Palenight</footer>
   </main>
 
+  <script src="timeline.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
+    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+    const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+    const validTabs = new Set(tabButtons.map((b) => b.getAttribute("data-tab")));
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab');
+    function activateTab(target, updateHash) {
+      if (!validTabs.has(target)) return;
+      tabButtons.forEach((b) => b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === target)));
+      tabPanels.forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
+      if (updateHash) history.replaceState(null, "", `#${target}`);
+    }
 
-        tabButtons.forEach((b) => b.setAttribute('aria-selected', 'false'));
-        btn.setAttribute('aria-selected', 'true');
-
-        tabPanels.forEach((panel) => {
-          panel.classList.toggle('active', panel.id === `panel-${target}`);
-        });
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab"), true));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabButtons.length) % tabButtons.length;
+          tabButtons[next].focus();
+          activateTab(tabButtons[next].getAttribute("data-tab"), true);
+        }
       });
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (validTabs.has(initialHash)) activateTab(initialHash, false);
+
+    // Load latest 3 timeline entries right on the homepage
+    timelineApp.loadEntries().then(({ entries }) => {
+      timelineApp.renderPublic(entries, "#home-timeline", 3);
+    }).catch(() => {
+      document.getElementById("home-timeline").innerHTML = "<p>Timeline unavailable.</p>";
     });
   </script>
 </body>
