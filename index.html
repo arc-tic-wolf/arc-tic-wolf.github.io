@@ -110,6 +110,38 @@
       overflow: hidden;
     }
 
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      width: 210px;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(130, 170, 255, 0.7), rgba(199, 146, 234, 0.7));
+      box-shadow: 0 12px 30px rgba(10, 12, 22, 0.45);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 13px;
+      background: var(--card);
+    }
+
     section {
       padding: 1.6rem;
       margin-top: 1.2rem;
@@ -527,6 +559,15 @@
       font-size: 0.88rem;
     }
 
+    @media (max-width: 720px) {
+      .hero-top {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+      .hero-photo-wrap { width: 132px; }
+    }
+
     @media (max-width: 640px) {
       .hero { padding: 1.5rem; }
       section { padding: 1.15rem; }
@@ -549,15 +590,22 @@
 
   <main class="container" id="top">
     <header class="hero">
-      <div class="role-badge"><span class="role-dot"></span> AI Engineering &middot; Software Development</div>
-      <h1>Aninda Sadman</h1>
-      <p class="lead">
-        Backend software engineer with 5 years of software-engineering experience designing scalable backend systems,
-        microservices, APIs and cloud-based solutions at Eagle 3D Streaming. Skilled in Java, Python,
-        JavaScript, Node.js, Spring Boot, Docker and SQL, with a strong focus on AI engineering,
-        LLM application development, Agentic AI and Model Context Protocol (MCP). Computer Science graduate from BRAC University
-        with published IEEE research in deep learning-based Bangla handwritten character recognition.
-      </p>
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="role-badge"><span class="role-dot"></span> AI Engineering &middot; Software Development</div>
+          <h1>Aninda Sadman</h1>
+          <p class="lead">
+            Backend software engineer with 5 years of software-engineering experience designing scalable backend systems,
+            microservices, APIs and cloud-based solutions at Eagle 3D Streaming. Skilled in Java, Python,
+            JavaScript, Node.js, Spring Boot, Docker and SQL, with a strong focus on AI engineering,
+            LLM application development, Agentic AI and Model Context Protocol (MCP). Computer Science graduate from BRAC University
+            with published IEEE research in deep learning-based Bangla handwritten character recognition.
+          </p>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="assets/profile.jpg" alt="Portrait of Aninda Sadman" width="210" height="262" />
+        </div>
+      </div>
 
       <div class="stats-grid" aria-label="Career highlights">
         <div class="stat-card">
